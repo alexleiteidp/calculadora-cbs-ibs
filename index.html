@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora da CBS e do IBS · Reforma Tributária</title>
+<meta name="description" content="Quanto sai de CBS e IBS na nota de honorários, de 2026 a 2033, com as regras da calculadora oficial da Receita Federal. Alexander Andrade Leite, advogado tributarista.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://alexleiteidp.github.io/calculadora-cbs-ibs/">
+<meta property="og:title" content="Calculadora da CBS e do IBS">
+<meta property="og:description" content="Quanto sai de CBS e IBS na nota de honorários, de 2026 a 2033. Alexander Andrade Leite, advogado tributarista.">
+<meta property="og:image" content="https://alexleiteidp.github.io/calculadora-cbs-ibs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f4ef">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2">
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="assinatura" href="https://alexanderleite.com.br/">
+      <span class="nome">Alexander Andrade Leite</span>
+      <span class="papel">Advogado tributarista</span>
+    </a>
+    <nav class="nav" aria-label="Reforma tributária na advocacia">
+      <a href="https://alexleiteidp.github.io/cursoreforma2027-v2/">Minicurso</a>
+      <a href="https://alexleiteidp.github.io/cursoreforma2027-v2/dashboard.html">Painel<span class="longo">&nbsp;de cenários</span></a>
+      <a href="./" id="nav-calc" aria-current="page">Calculadora</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pagina">
+  <section class="abertura">
+    <p class="sobre">Calculadora · de 2026 a 2033</p>
+    <h1>Calculadora da CBS e do IBS <em>na nota de honorários</em></h1>
+    <p class="lead">Informe os honorários e o ano da nota. A conta é feita no seu navegador, com as mesmas regras da Calculadora de Tributos oficial. Leva menos de um minuto.</p>
+    <p class="escopo">Vale para o regime regular: lucro presumido ou real, e Simples Nacional que optar por recolher a CBS e o IBS por fora. Para o Simples sem essa opção, a conta é outra e não é feita aqui.</p>
+  </section>
+
+  <div class="grade">
+    <form id="form" class="cartao entrada" novalidate>
+      <h2 class="titulo-cartao">A nota</h2>
+
+      <div class="campo">
+        <label for="valor">Valor dos honorários</label>
+        <div class="moeda">
+          <span aria-hidden="true">R$</span>
+          <input id="valor" name="valor" inputmode="decimal" autocomplete="off" spellcheck="false" value="10.000,00" aria-describedby="valor-ajuda">
+        </div>
+        <p class="ajuda" id="valor-ajuda">Sem a CBS e o IBS, que são calculados por fora e somados à nota. Se o escritório recolhe ISS sobre o preço, tire o ISS também: até 2032 ele não entra na base (LC 214/2025, art. 12, § 2º, V).</p>
+      </div>
+
+      <fieldset class="campo">
+        <legend>Ano da nota</legend>
+        <div class="anos" id="anos"></div>
+        <p class="ajuda">2026 é teste; 2027 troca PIS e Cofins pela CBS; de 2029 a 2032 o IBS entra no lugar do ISS; 2033 é o sistema pleno.</p>
+      </fieldset>
+
+      <div class="campo">
+        <label for="servico">Serviço</label>
+        <select id="servico" aria-describedby="nbs-ajuda"></select>
+        <p class="ajuda" id="nbs-ajuda">NBS <span class="mono" id="nbs-codigo"></span> · <span id="nbs-desc"></span></p>
+      </div>
+
+      <fieldset class="campo">
+        <legend>Redução de 30% das profissões intelectuais</legend>
+        <div class="segmento">
+          <label><input type="radio" name="reducao" value="1" checked><span>Com redução</span></label>
+          <label><input type="radio" name="reducao" value="0"><span>Sem redução</span></label>
+        </div>
+        <p class="ajuda">Vale para a sociedade que cumpre, ao mesmo tempo, os requisitos do art. 127, § 1º, II, da LC 214/2025.</p>
+      </fieldset>
+
+      <details class="mais" id="mais-cliente">
+        <summary><span>Onde está o cliente</span><span class="resumo-det" id="cliente-resumo">Brasília (DF)</span></summary>
+        <div class="mais-corpo">
+          <div class="duplo">
+            <div class="campo">
+              <label for="uf">Estado</label>
+              <select id="uf"></select>
+            </div>
+            <div class="campo">
+              <label for="municipio">Município</label>
+              <input id="municipio" list="municipios" autocomplete="off" spellcheck="false" value="Brasília">
+              <datalist id="municipios"></datalist>
+              <p class="ajuda aviso-campo" id="mun-aviso" role="status"></p>
+            </div>
+          </div>
+          <p class="ajuda">A nota usa o local do cliente. Em 2027 e 2028 o IBS é igual em todo o país. De 2029 em diante cada Estado e cada Município terá a sua alíquota; enquanto elas não existem, a simulação usa a mesma premissa para todos e o local não muda a conta.</p>
+        </div>
+      </details>
+
+      <details class="mais" id="mais-aliquotas">
+        <summary><span>Alíquotas usadas</span><span class="resumo-det" id="aliq-resumo">números de trabalho</span></summary>
+        <div class="mais-corpo">
+          <div id="aliq-editaveis">
+            <div class="triplo">
+              <div class="campo">
+                <label for="a-cbs">CBS</label>
+                <div class="pct"><input id="a-cbs" inputmode="decimal" autocomplete="off"><span aria-hidden="true">%</span></div>
+              </div>
+              <div class="campo">
+                <label for="a-uf">IBS estadual</label>
+                <div class="pct"><input id="a-uf" inputmode="decimal" autocomplete="off"><span aria-hidden="true">%</span></div>
+              </div>
+              <div class="campo">
+                <label for="a-mun">IBS municipal</label>
+                <div class="pct"><input id="a-mun" inputmode="decimal" autocomplete="off"><span aria-hidden="true">%</span></div>
+              </div>
+            </div>
+            <p class="ajuda">Alíquotas cheias, antes da redução de 30%. Cada ano guarda as que você digitar.</p>
+            <p class="ajuda" id="aliq-nota"></p>
+            <button type="button" class="link" id="restaurar" hidden>Voltar aos números de trabalho</button>
+          </div>
+          <p class="ajuda" id="aliq-2026" hidden>Em 2026 as alíquotas de teste estão na lei (CBS de 0,9% e IBS de 0,1%) e não podem ser alteradas aqui.</p>
+        </div>
+      </details>
+    </form>
+
+    <section class="cartao saida" id="resultado" aria-live="polite" aria-busy="false">
+      <div class="saida-topo">
+        <h2 class="titulo-cartao">O resultado</h2>
+        <span class="selo" id="selo" hidden></span>
+      </div>
+
+      <div id="saida-ok">
+        <p class="rotulo" id="total-rotulo">CBS e IBS destacados na nota</p>
+        <p class="total"><span id="total-valor">—</span></p>
+        <p class="total-sub" id="total-sub"></p>
+
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr><th scope="col">Tributo</th><th scope="col">Alíquota</th><th scope="col" class="col-red">Redução</th><th scope="col">Efetiva</th><th scope="col">Valor</th></tr>
+            </thead>
+            <tbody id="linhas"></tbody>
+            <tfoot>
+              <tr><th scope="row">Total</th><td></td><td class="col-red"></td><td id="tot-efet"></td><td id="tot-valor"></td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="legenda-red" id="legenda-red"></p>
+
+        <p class="nota-ano" id="nota-ano"></p>
+
+        <div class="nfse">
+          <h3>Na NFS-e</h3>
+          <dl>
+            <div><dt>CST</dt><dd><span class="mono" id="nf-cst"></span> <span id="nf-cst-d"></span></dd></div>
+            <div><dt>cClassTrib</dt><dd><span class="mono" id="nf-class"></span> <span id="nf-class-d"></span></dd></div>
+            <div><dt>NBS</dt><dd><span class="mono" id="nf-nbs"></span> <span id="nf-nbs-d"></span></dd></div>
+          </dl>
+        </div>
+
+        <details class="memoria">
+          <summary>Memória de cálculo</summary>
+          <div id="memoria"></div>
+        </details>
+
+        <div class="acoes">
+          <button type="button" class="botao" id="copiar">Copiar resumo</button>
+          <button type="button" class="botao" id="imprimir">Imprimir ou salvar PDF</button>
+        </div>
+        <p class="aviso-copia" id="aviso-copia" role="status"></p>
+        <textarea class="resumo-manual" id="resumo-manual" readonly hidden aria-label="Resumo da conta para copiar"></textarea>
+      </div>
+
+      <div id="saida-vazia" class="saida-msg" hidden>
+        <p id="vazia-texto">Informe o valor dos honorários para ver a conta.</p>
+      </div>
+
+      <div id="saida-erro" class="saida-msg erro" hidden>
+        <p id="erro-texto"></p>
+        <button type="button" class="botao" id="tentar">Tentar de novo</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="impressao" id="impressao" aria-hidden="true"></section>
+
+  <aside class="fontes" aria-labelledby="fontes-titulo">
+    <h2 id="fontes-titulo">Fontes e premissas</h2>
+    <ol>
+      <li id="fonte-motor">Conta feita no navegador e conferida, em 18/12/2026, com a versão 1.6.1 (tabelas de 30/09/2026) da Calculadora de Tributos da reforma do consumo, código aberto publicado pela Receita Federal (Portaria Cotec nº 342/2026, licença MIT), <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" rel="noopener">código-fonte</a>.</li>
+      <li>CBS de 2027: alíquota de referência de 10,5%, fixada pela <a href="https://www25.senado.leg.br/web/atividade/materias/-/materia/176876" rel="noopener">Resolução do Senado nº 61/2026</a> (DOU de 11/12/2026), menos 0,1 ponto (LC 214/2025, art. 347): 10,4% na nota. De 2028 em diante, os mesmos 10,5% são premissa, com o desconto de 0,1 ponto também em 2028: o Senado fixa a referência ano a ano (LC 214/2025, art. 349).</li>
+      <li>IBS de 2027 e 2028: 0,1%, metade estadual e metade municipal. De 2029 a 2033: premissa de 18,7% para o sistema pleno, sem ato oficial (faixa de 16,5% a 20,0%), com 10%, 20%, 30% e 40% na transição; a divisão entre Estado e Município é feita ao meio só para fechar a conta.</li>
+      <li>Números de trabalho de Alexander Andrade Leite, com legislação e atos de 16/11/2026 e a Resolução do Senado nº 61/2026. Simulação para estudo: não substitui a análise do caso nem a emissão da nota.</li>
+    </ol>
+  </aside>
+</main>
+
+<div class="barra" id="barra" hidden>
+  <div class="barra-txt"><span class="barra-rot">CBS + IBS</span> <b id="barra-valor">—</b> <span id="barra-pct"></span></div>
+  <a href="#resultado" class="barra-bt">Ver a conta</a>
+</div>
+
+<footer class="rodape">
+  <p><span class="nome">Alexander Andrade Leite</span> · Advogado tributarista · <a href="https://alexanderleite.com.br/">alexanderleite.com.br</a></p>
+</footer>
+
+<script src="motor.js?v=1" defer></script>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
